@@ -26,6 +26,7 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self.validate_input(a, b)
         return a + b
 
     def subtract(self, a, b):
@@ -41,6 +42,7 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self.validate_input(a, b)
         return a - b
 
     def multiply(self, a, b):
@@ -56,6 +58,7 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self.validate_input(a, b)
         return a * b
 
     def divide(self, a, b):
@@ -74,9 +77,21 @@ class Calculator:
         """
         if b == 0:
             raise ValueError("Cannot divide by zero")
+        self.validate_input(a, b)
         return a / b
 
+    MAX_VALUE = 1000000
+    MIN_VALUE = -1000000
 
+    def validate_input(self, *values):
+        """Validate that all input values are within the acceptable range.
 
+        Args:
+            *values: Variable number of input values
 
-
+        Raises:
+            InvalidInputException: If any input is outside valid range
+        """
+        for value in values:
+            if not (self.MIN_VALUE <= value <= self.MAX_VALUE):
+                raise InvalidInputException("Input value is outside the valid range")
